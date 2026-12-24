@@ -1,36 +1,25 @@
-/ === ASISTENTE DE ESTUDIO: TEMPORIZADOR EN TIEMPO REAL === /
+// === RETO DÍA 2: ASISTENTE DE ESTUDIO CON FUNCIONES Y OBJETOS ===
 
-const nombreUsuario = "Estudiante";
-const metaMinutos = 60; // 1 hora de estudio
-const tiempoInicio = Date.now(); // Marca de tiempo exacta del inicio
+// 1. Objeto del usuario
+const usuario = {
+    nombre: "Estudiante", // Puedes poner tu nombre real
+    metaDiariaMinutos: 60,
+    diasConsecutivos: 1
+};
 
-console.log(`=== INICIANDO SESIÓN DE ESTUDIO DE ${nombreUsuario} ===`);
-console.log(`Meta diaria: ${metaMinutos} minutos.`);
-console.log("El reloj ha comenzado a contar... (Presiona Ctrl + C en la terminal para salir)\n");
+// 2. Función para evaluar la sesión
+function evaluarSesion(minutosHoy) {
+    let porcentaje = (minutosHoy / usuario.metaDiariaMinutos) * 100;
+    let cumplido = minutosHoy >= usuario.metaDiariaMinutos;
 
-// Función que se ejecuta cada 1 segundo (1000 milisegundos)
-const temporizador = setInterval(() => {
-    // Calculamos el tiempo transcurrido desde que inició el programa
-    const milisegundosTranscurridos = Date.now() - tiempoInicio;
-    const segundosTranscurridos = Math.floor(milisegundosTranscurridos / 1000);
-    const minutosTranscurridos = Math.floor(segundosTranscurridos / 60);
-    const segundosRestantes = segundosTranscurridos % 60;
+    // Retornamos directamente el objeto (sin llaves extra alrededor de return)
+    return { porcentaje: porcentaje, cumplido: cumplido };
+}
 
-    // Limpiamos la consola para mostrar el reloj actualizado en una sola pantalla
-    console.clear();
-    console.log(`==========================================`);
-    console.log(`   ⏱️  ASISTENTE DE ESTUDIO DE ${nombreUsuario.toUpperCase()}`);
-    console.log(`==========================================`);
-    console.log(`Tiempo activo hoy: ${minutosTranscurridos} min ${segundosRestantes} seg`);
+// 3. Prueba de la función
+let resultado = evaluarSesion(45);
 
-    // Porcentaje completado hacia la meta de 60 minutos
-    const porcentaje = Math.min(((segundosTranscurridos / (metaMinutos * 60)) * 100), 100).toFixed(1);
-    console.log(`Progreso de tu meta diaria: [${porcentaje}%]`);
-    console.log(`==========================================`);
-
-    // Notificación cuando cumples la hora de estudio
-    if (minutosTranscurridos >= metaMinutos) {
-        console.log("\n🎉 ¡FELICIDADES! Has completado tu hora de estudio de hoy.");
-        clearInterval(temporizador); // Detiene el temporizador
-    }
-}, 1000);
+console.log("=== REPORTE DEL DÍA 2 ===");
+console.log("Estudiante: " + usuario.nombre);
+console.log("Porcentaje alcanzado: " + resultado.porcentaje + "%");
+console.log("¿Meta cumplida hoy?: " + resultado.cumplido);
